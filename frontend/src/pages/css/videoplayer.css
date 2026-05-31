@@ -1,0 +1,184 @@
+ @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+ 
+        .player-page {
+          min-height: 100vh;
+          background: #0a0a0a;
+          font-family: 'DM Sans', sans-serif;
+          padding-bottom: 80px;
+        }
+ 
+        .player-page__stage {
+          width: 100%;
+          background: #000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+        }
+ 
+        .player-page__stage-inner {
+          width: 100%;
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 0 0;
+        }
+ 
+        .player-page__skeleton {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          background: #0d0d0d;
+          position: relative;
+          overflow: hidden;
+        }
+ 
+        .player-page__skeleton::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.02) 50%, transparent 100%);
+          animation: playerShimmer 1.8s ease-in-out infinite;
+          background-size: 200% 100%;
+        }
+ 
+        @keyframes playerShimmer {
+          0%   { background-position: -200% 0; }
+          100% { background-position:  200% 0; }
+        }
+ 
+        .player-page__skeleton-icon {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 48px;
+          opacity: 0.06;
+        }
+ 
+        .player-page__error {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          padding: 120px 24px;
+          text-align: center;
+        }
+ 
+        .player-page__error-icon {
+          font-size: 40px;
+          opacity: 0.4;
+        }
+ 
+        .player-page__error-msg {
+          font-size: 15px;
+          color: #FCA5A5;
+        }
+ 
+        .player-page__error-hint {
+          font-size: 13px;
+          color: #333;
+        }
+ 
+        .player-page__meta {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 28px 32px 0;
+        }
+ 
+        .player-page__back {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 13px;
+          color: #444;
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: color 0.15s;
+          padding: 0;
+          margin-bottom: 20px;
+        }
+ 
+        .player-page__back:hover { color: #D4A847; }
+ 
+        .player-page__back-arrow {
+          font-size: 16px;
+          line-height: 1;
+        }
+ 
+        .player-page__title-row {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 16px;
+          flex-wrap: wrap;
+          margin-bottom: 10px;
+        }
+ 
+        .player-page__title {
+          font-family: 'DM Serif Display', serif;
+          font-size: clamp(22px, 3vw, 32px);
+          font-weight: 400;
+          color: #F0EDE6;
+          letter-spacing: -0.02em;
+          line-height: 1.2;
+          margin: 0;
+        }
+ 
+        .player-page__badge {
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          padding: 4px 10px;
+          border-radius: 20px;
+          background: rgba(212,168,71,0.12);
+          color: #D4A847;
+          border: 1px solid rgba(212,168,71,0.25);
+          flex-shrink: 0;
+          margin-top: 6px;
+        }
+ 
+        .player-page__desc {
+          font-size: 14px;
+          color: #555;
+          line-height: 1.7;
+          max-width: 700px;
+          margin-bottom: 20px;
+        }
+ 
+        .player-page__info-row {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+ 
+        .player-page__info-item {
+          font-size: 12px;
+          color: #333;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+ 
+        .player-page__info-dot {
+          width: 3px;
+          height: 3px;
+          border-radius: 50%;
+          background: #2a2a2a;
+        }
+ 
+        .player-page__divider {
+          max-width: 1100px;
+          margin: 24px auto 0;
+          height: 1px;
+          background: linear-gradient(to right, #1a1a1a 0%, transparent 60%);
+          padding: 0 32px;
+        }
+ 
+        @media (max-width: 768px) {
+          .player-page__meta { padding: 20px 16px 0; }
+        }

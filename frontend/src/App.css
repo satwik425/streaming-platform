@@ -1,0 +1,159 @@
+ @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+          background: #0a0a0a;
+          font-family: 'DM Sans', sans-serif;
+          color: #F0EDE6;
+        }
+
+        .navbar {
+          position: sticky;
+          top: 0;
+          z-index: 100;
+          background: rgba(10,10,10,0.92);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border-bottom: 1px solid #1a1a1a;
+          padding: 0 24px;
+          height: 60px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .navbar__brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+        }
+
+        .navbar__brand-mark {
+          width: 28px;
+          height: 28px;
+          border-radius: 7px;
+          background: linear-gradient(135deg, #D4A847, #A07830);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          flex-shrink: 0;
+        }
+
+        .navbar__brand-name {
+          font-size: 15px;
+          font-weight: 600;
+          color: #F0EDE6;
+          letter-spacing: -0.02em;
+        }
+
+        .navbar__links {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .navbar__link {
+          font-size: 13.5px;
+          font-weight: 400;
+          color: #555;
+          text-decoration: none;
+          padding: 6px 12px;
+          border-radius: 8px;
+          transition: color 0.15s ease, background 0.15s ease;
+        }
+
+        .navbar__link:hover {
+          color: #F0EDE6;
+          background: #161616;
+        }
+
+        .navbar__link--active {
+          color: #D4A847;
+          background: rgba(212,168,71,0.06);
+        }
+
+        .navbar__right {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .navbar__username {
+          font-size: 13px;
+          color: #444;
+          padding: 0 8px;
+          white-space: nowrap;
+          max-width: 120px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .navbar__btn {
+          padding: 7px 16px;
+          border-radius: 10px;
+          font-size: 13px;
+          font-weight: 500;
+          font-family: 'DM Sans', sans-serif;
+          cursor: pointer;
+          transition: all 0.15s ease;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+        }
+
+        .navbar__btn--ghost {
+          background: transparent;
+          border: 1px solid #222;
+          color: #666;
+        }
+
+        .navbar__btn--ghost:hover {
+          border-color: #333;
+          color: #aaa;
+          background: #161616;
+        }
+
+        .navbar__btn--primary {
+          background: linear-gradient(135deg, #D4A847, #A07830);
+          border: none;
+          color: #0a0a0a;
+          font-weight: 600;
+        }
+
+        .navbar__btn--primary:hover {
+          opacity: 0.9;
+          transform: translateY(-1px);
+        }
+
+        .navbar__avatar {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          background: rgba(212,168,71,0.15);
+          border: 1px solid rgba(212,168,71,0.25);
+          color: #D4A847;
+          font-size: 11px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          letter-spacing: 0.02em;
+          flex-shrink: 0;
+        }
+
+        .navbar__separator {
+          width: 1px;
+          height: 18px;
+          background: #1e1e1e;
+          margin: 0 4px;
+        }
+
+        @media (max-width: 640px) {
+          .navbar__username { display: none; }
+          .navbar__link { padding: 6px 8px; font-size: 13px; }
+          .navbar { padding: 0 16px; }
+        }
+    
