@@ -30,7 +30,7 @@ const loginController = async (req, res) => {
     res.cookie("token", token, {
   httpOnly: false,  // ✅ frontend can read
   secure: true,
-  sameSite: "strict",
+  sameSite: "none",
 });
 
     return res.status(200).json({
@@ -78,7 +78,7 @@ const registerController = async (req, res) => {
     res.cookie("token", token, {
   httpOnly: false,  // ✅ frontend can read
   secure: true,
-  sameSite: "strict",
+  sameSite: "none",
 });
 
     return res.status(201).json({
@@ -94,7 +94,8 @@ const logoutController = (req, res) => {
   res.clearCookie("token", {
     httpOnly: false,   // consider setting true in production
     path: "/",
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
   });
   return res.status(200).json({ message: "Logged out successfully" });
 };
