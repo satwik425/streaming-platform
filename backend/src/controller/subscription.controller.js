@@ -1,16 +1,8 @@
 
 const razorpay           = require("../config/razorpay");
 const crypto             = require("crypto");
-const jwt                = require("jsonwebtoken");
 const subscriptionModel  = require("../model/subscriptionModel");
-
-
-const decodeToken = (req, res) => {
-  const token = req.cookies.token;
-  if (!token) { res.status(401).json({ message: "unauthorised" }); return null; }
-  try { return jwt.verify(token, process.env.JWT_SECRET); }
-  catch { res.status(401).json({ message: "unauthorised" }); return null; }
-};
+const { decodeToken }    = require("../utils/authToken");
 
 
 const subscriptionOrder = async (req, res) => {

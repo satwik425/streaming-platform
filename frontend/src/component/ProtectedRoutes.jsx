@@ -6,9 +6,10 @@ import { useAuthContext } from "../context/AuthContext";
 //   <ProtectedRoute>          → any logged in user
 //   <ProtectedRoute adminOnly> → admin only
 const ProtectedRoute = ({ children, adminOnly = false }) => {
-  const { user, isAdmin } = useAuthContext();
+  const { user, authLoading, isAdmin } = useAuthContext();
 
-  if (!user)              return <Navigate to="/login"    replace />;
+  if (authLoading)           return null;
+  if (!user)                 return <Navigate to="/login"    replace />;
   if (adminOnly && !isAdmin) return <Navigate to="/"     replace />;
 
   return children;

@@ -1,27 +1,10 @@
-const jwt               = require("jsonwebtoken");
 const videoModel        = require("../model/videoModel");
 const subscriptionModel = require("../model/subscriptionModel");
 const uploadQueue       = require("../queue/uploadQueue");
 const { DeleteObjectsCommand, ListObjectsV2Command } = require("@aws-sdk/client-s3");
 const getS3             = require("../config/s3");
 const aiService         = require("../services/aiService");
-
-
-
-
-const decodeToken = (req, res) => {
-  const token = req.cookies.token;
-  if (!token) {
-    res.status(401).json({ message: "unauthorised" });
-    return null;
-  }
-  try {
-    return jwt.verify(token, process.env.JWT_SECRET);
-  } catch {
-    res.status(401).json({ message: "unauthorised" });
-    return null;
-  }
-};
+const { decodeToken }   = require("../utils/authToken");
 
 
 const requireAdmin = (decoded, res) => {

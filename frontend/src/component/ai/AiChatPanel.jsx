@@ -17,6 +17,34 @@ function TimestampChip({ seconds, onSeek }) {
   );
 }
 
+function AuthenticatedFrameImg({ videoId, frameId, alt }) {
+  const [src, setSrc] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    let objectUrl = null;
+    videoApi
+      .fetchAiFrame(videoId, frameId)
+      .then(({ data }) => {
+        if (!active) return;
+        objectUrl = URL.createObjectURL(data);
+        setSrc(objectUrl);
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [videoId, frameId]);
+
+  if (!src) {
+    return <div className="ai-frame-card__img" style={{ background: "#141414" }} />;
+  }
+
+  return <img src={src} alt={alt} loading="lazy" className="ai-frame-card__img" />;
+}
+
 function ChatMessage({ message, videoId, onSeek }) {
   const isUser = message.role === "user";
   const frames = message.frames || [];
@@ -46,11 +74,10 @@ function ChatMessage({ message, videoId, onSeek }) {
                   title="Jump to this moment"
                   className="ai-frame-card"
                 >
-                  <img
-                    src={videoApi.aiFrameUrl(videoId, f.frameId)}
+                  <AuthenticatedFrameImg
+                    videoId={videoId}
+                    frameId={f.frameId}
                     alt={`Frame at ${formatTime(f.timestamp)}`}
-                    loading="lazy"
-                    className="ai-frame-card__img"
                   />
                   <div className="ai-frame-card__footer">
                     <TimestampChip seconds={f.timestamp} onSeek={onSeek} />

@@ -1,10 +1,11 @@
 // src/hooks/useAuth.js
 import { useState } from "react";
 import { authApi } from "../api/authApi";
+import { setAuthToken } from "../api/axiosInstance";
 import { useAuthContext } from "../context/AuthContext";
 
 const useAuth = () => {
-  const { user, refresh, isAdmin } = useAuthContext();
+  const { user, authLoading, refresh, isAdmin } = useAuthContext();
   const [loading, setLoading] = useState(false);
   const [error, setError]     = useState(null);
 
@@ -12,7 +13,8 @@ const useAuth = () => {
     setLoading(true); setError(null);
     try {
       const { data } = await authApi.register({ name, email, password });
-      refresh(); // re-read cookie after server sets it
+      if (data?.token) setAuthToken(data.token);
+      await refresh(data?.user);
       return data;
     } catch (err) {
       setError(err.response?.data?.message || "registration failed");
@@ -23,7 +25,8 @@ const useAuth = () => {
     setLoading(true); setError(null);
     try {
       const { data } = await authApi.login({ email, password });
-      refresh();
+      if (data?.token) setAuthToken(data.token);
+      await refresh(data?.user);
       return data;
     } catch (err) {
       setError(err.response?.data?.message || "login failed");
@@ -32,12 +35,11 @@ const useAuth = () => {
 
   const logout = async () => {
     try { await authApi.logout(); } catch { /* ignore */ }
-    // clear cookie manually
-    document.cookie = "token=; Max-Age=0; path=/";
-    refresh();
+    setAuthToken(null);
+    await refresh(null);
   };
 
-  return { user, loading, error, register, login, logout, isAdmin, isLoggedIn: !!user };
+  return { user, authLoading, loading, error, register, login, logout, isAdmin, isLoggedIn: !!user };
 };
 
 export default useAuth;

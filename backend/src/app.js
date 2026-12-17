@@ -8,6 +8,8 @@ const subscriptionRoutes=require("./routes/subscription.routes")
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 const envOrigins = (process.env.FRONTEND_URI || "")
     .split(",")
     .map((o) => o.trim())

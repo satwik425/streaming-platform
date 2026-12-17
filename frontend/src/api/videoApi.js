@@ -32,4 +32,9 @@ export const videoApi = {
 
   aiFrameUrl: (id, frameId) =>
     `${axiosInstance.defaults.baseURL}/api/video/${id}/ai/frames/${frameId}.jpg`,
+
+  fetchAiFrame: (id, frameId) =>
+    axiosInstance.get(`/api/video/${id}/ai/frames/${frameId}.jpg`, {
+      responseType: "blob",
+    }),
 };
