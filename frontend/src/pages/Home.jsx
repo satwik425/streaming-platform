@@ -1,7 +1,7 @@
 // src/pages/Home.jsx
 import { useEffect, useState } from "react";
 import VideoCard from "../component/VideoCard";
-import { videoApi } from "../api/VideoApi";
+import { videoApi } from "../api/videoApi";
 import './css/home.css'
  
 const Home = () => {

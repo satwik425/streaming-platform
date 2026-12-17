@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import HLSPlayer from "./HLSPlayer";
-import { videoApi } from "../api/VideoApi";
+import { videoApi } from "../api/videoApi";
 import { useAuthContext } from "../context/AuthContext";
 import './videocard.css'
 

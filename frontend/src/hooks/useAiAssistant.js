@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { videoApi } from "../api/VideoApi";
+import { videoApi } from "../api/videoApi";
 
 const INITIAL_STATUS = {
   indexed: false,

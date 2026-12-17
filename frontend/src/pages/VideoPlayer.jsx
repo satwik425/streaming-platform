@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import HLSPlayer from "../component/HLSPlayer";
 import AiProcessingStatus from "../component/ai/AiProcessingStatus";
 import AiChatPanel from "../component/ai/AiChatPanel";
-import { videoApi } from "../api/VideoApi";
+import { videoApi } from "../api/videoApi";
 import { useAiAssistant } from "../hooks/useAiAssistant";
 import "./css/videoplayer.css";
 

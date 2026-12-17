@@ -1,7 +1,7 @@
 // src/pages/Upload.jsx
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { videoApi } from "../api/VideoApi";
+import { videoApi } from "../api/videoApi";
 import './css/upload.css' 
 
 const Upload = () => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { videoApi } from "../../api/VideoApi";
+import { videoApi } from "../../api/videoApi";
 import { formatTime } from "../../utils/formatTime";
 
 const SUGGESTED_QUESTIONS = [
