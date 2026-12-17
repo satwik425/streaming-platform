@@ -17,4 +17,19 @@ export const videoApi = {
 
   getSubscriptionStatus: () =>
     axiosInstance.get("/api/subscription/status"),
+
+  getAiStatus: (id) =>
+    axiosInstance.get(`/api/video/${id}/ai/status`),
+
+  indexAi: (id, force = false) =>
+    axiosInstance.post(`/api/video/${id}/ai/index`, { force }),
+
+  askAi: (id, question, conversationId) =>
+    axiosInstance.post(`/api/video/${id}/ai/chat`, {
+      question,
+      conversation_id: conversationId,
+    }),
+
+  aiFrameUrl: (id, frameId) =>
+    `${axiosInstance.defaults.baseURL}/api/video/${id}/ai/frames/${frameId}.jpg`,
 };

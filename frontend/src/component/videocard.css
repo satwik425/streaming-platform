@@ -1,8 +1,8 @@
 .video-card {
-          width: 320px;
+          width: 100%;
           background: #111111;
           border: 1px solid #222222;
-          border-radius: 16px;
+          border-radius: 18px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
@@ -21,7 +21,7 @@
           overflow: hidden;
         }
         .video-card__thumb-inner {
-          height: 192px;
+          height: 245px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -36,8 +36,8 @@
           background: radial-gradient(ellipse at 30% 60%, rgba(212,168,71,0.06) 0%, transparent 60%);
         }
         .video-card__play-btn {
-          width: 56px;
-          height: 56px;
+          width: 64px;
+          height: 64px;
           border-radius: 50%;
           background: rgba(212,168,71,0.15);
           border: 1.5px solid rgba(212,168,71,0.5);
@@ -124,14 +124,14 @@
           padding: 60px 16px;
         }
         .video-card__body {
-          padding: 18px 20px;
+          padding: 20px 22px;
           flex: 1;
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 10px;
         }
         .video-card__title {
-          font-size: 15px;
+          font-size: 17px;
           font-weight: 600;
           color: #F5F5F5;
           white-space: nowrap;
@@ -141,7 +141,7 @@
           letter-spacing: -0.01em;
         }
         .video-card__desc {
-          font-size: 13px;
+          font-size: 14px;
           color: #666;
           line-height: 1.5;
           overflow: hidden;
@@ -168,18 +168,29 @@
         }
         .video-card__actions {
           display: flex;
-          gap: 8px;
-          padding: 0 16px 16px;
+          gap: 10px;
+          padding: 14px 20px 18px;
         }
         .video-card__btn {
           flex: 1;
-          padding: 8px 0;
+          padding: 9px 12px;
           border-radius: 10px;
           font-size: 13px;
           font-weight: 500;
           cursor: pointer;
           transition: all 0.2s ease;
           letter-spacing: 0.01em;
+          white-space: nowrap;
+        }
+        .video-card__btn--watch {
+          flex: 1.6;
+          background: rgba(212,168,71,0.12);
+          border: 1px solid rgba(212,168,71,0.35);
+          color: #D4A847;
+        }
+        .video-card__btn--watch:hover {
+          background: rgba(212,168,71,0.22);
+          border-color: #D4A847;
         }
         .video-card__btn--edit {
           background: transparent;

@@ -2,7 +2,17 @@
 const express = require("express");
 const multer = require("multer");
 const fs  = require("fs");
-const {uploadVideo,streamVideo,editVideo,deleteVideo,getAllVideos} = require("../controller/video.Controller");
+const {
+  uploadVideo,
+  streamVideo,
+  editVideo,
+  deleteVideo,
+  getAllVideos,
+  getAiStatus,
+  indexVideoAi,
+  chatWithVideoAi,
+  getAiFrame,
+} = require("../controller/video.Controller");
 
 fs.mkdirSync('/tmp/uploads', { recursive: true });
 
@@ -22,6 +32,11 @@ router.get("/stream/:id",streamVideo);
 router.put("/edit/:id", editVideo);                           
 router.delete("/delete/:id", deleteVideo);                         
 router.get("/", getAllVideos);                         
+
+router.get("/:id/ai/status", getAiStatus);
+router.post("/:id/ai/index", indexVideoAi);
+router.post("/:id/ai/chat", chatWithVideoAi);
+router.get("/:id/ai/frames/:frameFile", getAiFrame);
 
 
 module.exports = router;

@@ -39,20 +39,18 @@ async function uploadToS3(videoId,inputFilePath){
   const files = await fsp.readdir(outputDir);
 
   for(const file of files){
-    const fullPath=`${outputDir}/${file}`;
-    const s3Key =`hls/${videoId}/${file}`;
+    const fullPath = path.join(outputDir, file);
+    const s3Key = `hls/${videoId}/${file}`;
     const isPlaylist = file.endsWith('.m3u8');
 
     try {
       // ✅ Read entire file into buffer — no stream issues
       const fileBuffer = await fsp.readFile(fullPath);
 
-      console.log(`Uploading ${file} (${fileBuffer.length} bytes) to S3 key: ${s3Key}`);
+      console.log(`Uploading ${file} (${fileBuffer.length} bytes) to Supabase Storage key: ${s3Key}`);
 
-      
-
-      await  getS3().send(new PutObjectCommand({
-        Bucket:         process.env.AWS_BUCKET_NAME,
+      await getS3().send(new PutObjectCommand({
+        Bucket:         getS3.getBucketName(),
         Key:            s3Key,
         Body:           fileBuffer,
         ContentType:    isPlaylist ? 'application/x-mpegURL' : 'video/MP2T',
@@ -66,7 +64,7 @@ async function uploadToS3(videoId,inputFilePath){
     }
   }
 
-   const masterUrl = `https://${process.env.AWS_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/hls/${videoId}/master.m3u8`;
+  const masterUrl = getS3.getPublicHlsUrl(videoId);
 
   await fsp.unlink(inputFilePath);
   await fsp.rm(outputDir, { recursive: true, force: true });

@@ -27,4 +27,12 @@ backend/dist/
 /backend/src/private_key.pem
 /public_key.pem
 
+# VidScope AI runtime & env
+ai-service/.env
+ai-service/.venv/
+ai-service/storage/
+ai-service/*.db
+__pycache__/
+.pytest_cache/
+
 

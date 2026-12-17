@@ -1,12 +1,21 @@
 // src/components/HLSPlayer.jsx
-import { useEffect, useState, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useState, useRef } from "react";
 import Hls from "hls.js";
 
-const HLSPlayer = ({ src }) => {
+const HLSPlayer = forwardRef(({ src }, ref) => {
   const videoRef                          = useRef();
   const [levels, setLevels]               = useState([]);
   const [currentLevel, setCurrentLevel]   = useState(-1);
   const [hlsInstance, setHlsInstance]     = useState(null);
+
+  useImperativeHandle(ref, () => ({
+    seekTo(seconds) {
+      const el = videoRef.current;
+      if (!el) return;
+      el.currentTime = Math.max(0, Number(seconds) || 0);
+      el.play?.().catch(() => {});
+    },
+  }));
 
   useEffect(() => {
     if (!src) return;
@@ -47,6 +56,6 @@ const HLSPlayer = ({ src }) => {
       )}
     </div>
   );
-};
+});
 
 export default HLSPlayer;

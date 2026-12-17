@@ -8,9 +8,14 @@ const subscriptionRoutes=require("./routes/subscription.routes")
 
 const app = express();
 
+const allowedOrigins = (process.env.FRONTEND_URI || "http://localhost:5173")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
+
 app.use(cors({
-    origin: process.env.FRONTEND_URI,  // React dev server
-    credentials: true 
+    origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
+    credentials: true
 }));
 app.use(express.json());
 app.use(cookieParser());

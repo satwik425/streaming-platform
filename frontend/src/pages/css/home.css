@@ -4,12 +4,12 @@
         .home-page {
           min-height: 100vh;
           background: #0a0a0a;
-          padding: 48px 24px 80px;
+          padding: 36px 28px 80px;
           font-family: 'DM Sans', sans-serif;
         }
  
         .home-page__inner {
-          max-width: 1140px;
+          max-width: 1380px;
           margin: 0 auto;
         }
  
@@ -54,9 +54,9 @@
         }
  
         .home-page__grid {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 24px;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+          gap: 28px;
         }
  
         .home-page__empty {
@@ -80,14 +80,14 @@
         }
  
         .home-page__skeleton-grid {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 24px;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+          gap: 28px;
         }
  
         .home-page__skeleton {
-          width: 320px;
-          height: 320px;
+          width: 100%;
+          height: 380px;
           background: #111;
           border: 1px solid #1a1a1a;
           border-radius: 16px;
@@ -111,11 +111,11 @@
  
         @media (max-width: 768px) {
           .home-page {
-            padding: 32px 16px 60px;
+            padding: 24px 16px 60px;
           }
           .home-page__grid,
           .home-page__skeleton-grid {
-            justify-content: center;
+            grid-template-columns: 1fr;
           }
         }
     

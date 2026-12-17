@@ -22,18 +22,6 @@ const Home = () => {
      
  
       <div className="home-page__inner">
-        <div className="home-page__header">
-          <p className="home-page__eyebrow">Now Streaming</p>
-          <h1 className="home-page__title">
-            Watch <em>anything</em>,<br />anywhere.
-          </h1>
-          <p className="home-page__subtitle">
-            {videos.length > 0 ? `${videos.length} video${videos.length !== 1 ? "s" : ""} available` : "Your video library"}
-          </p>
-        </div>
- 
-        <div className="home-page__divider" />
- 
         {loading ? (
           <div className="home-page__skeleton-grid">
             {[1, 2, 3, 4, 5, 6].map(i => (

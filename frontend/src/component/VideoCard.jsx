@@ -111,10 +111,20 @@ const VideoCard = ({ video, onDeleted }) => {
       </div>
 
       {/* Admin controls */}
-      {isAdmin && (
-        <>
-          <div className="video-card__divider" />
-          <div className="video-card__actions">
+      <div className="video-card__divider" />
+      <div className="video-card__actions">
+        <button
+          className="video-card__btn video-card__btn--watch"
+          onClick={e => {
+            e.stopPropagation();
+            if (!user) { navigate("/login"); return; }
+            navigate(`/watch/${video._id}`);
+          }}
+        >
+          ✦ Watch &amp; Ask AI
+        </button>
+        {isAdmin && (
+          <>
             <button
               className="video-card__btn video-card__btn--edit"
               onClick={e => { e.stopPropagation(); navigate(`/videos/${video._id}/edit`); }}
@@ -128,9 +138,9 @@ const VideoCard = ({ video, onDeleted }) => {
             >
               {deleting ? "Deleting…" : "Delete"}
             </button>
-          </div>
-        </>
-      )}
+          </>
+        )}
+      </div>
     </div>
   );
 };
